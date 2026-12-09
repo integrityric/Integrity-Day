@@ -1,117 +1,77 @@
 <!DOCTYPE html>
 <html lang="ms">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Integrity Day Crossword</title>
 <style>
-:root{--navy:#173b5e;--blue:#eaf1f8;--red:#d94b55;--ink:#1d2d3d;--line:#cbd7e2;--paper:#fff}
-*{box-sizing:border-box}
-body{margin:0;background:#eef2f6;color:var(--ink);font-family:Inter,system-ui,-apple-system,"Segoe UI",sans-serif;padding:18px 12px 30px}
-.sheet{max-width:520px;margin:auto;background:var(--paper);border:1px solid #dce4eb;border-radius:24px;padding:20px 16px 22px;box-shadow:0 12px 35px #19334d12}
-.top{text-align:center;margin-bottom:16px}
-.kicker{font-size:11px;letter-spacing:2.5px;font-weight:800;color:var(--red)}
-h1{margin:5px 0 2px;font-size:clamp(25px,7vw,36px);letter-spacing:1px;color:var(--navy)}
-.sub{font-size:12px;color:#718096;letter-spacing:1.5px;font-weight:700}
-.rule{height:4px;width:58px;border-radius:9px;background:var(--red);margin:12px auto 0}
-.instructions{text-align:center;font-size:13px;color:#657487;margin:14px 0 17px}
-.grid-wrap{background:#f3f7fb;border:1px solid #dce6ef;border-radius:18px;padding:12px 8px;display:flex;justify-content:center;overflow:hidden}
-.grid{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:4px;width:min(100%,330px);aspect-ratio:6/12}
-.cell{position:relative;min-width:0;min-height:0;background:#fff;border:1px solid #cbd7e2;border-radius:5px;box-shadow:0 1px 1px #19334d0a}
-.cell input{width:100%;height:100%;border:0;background:transparent;text-align:center;text-transform:uppercase;font-size:clamp(14px,4.2vw,21px);font-weight:750;color:var(--navy);padding:0;outline:none;border-radius:5px}
-.cell:focus-within,.cell.active{border:2px solid var(--red);background:#fff8f8}
-.cell.block{background:transparent;border:0;box-shadow:none}
-.num{position:absolute;top:2px;left:4px;font-size:8px;font-weight:800;color:#60758a;pointer-events:none}
-.cell input{padding-top:5px}
-.clues{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:18px}
-.cluebox{background:#f7f9fc;border:1px solid #e1e8ef;border-radius:13px;padding:12px 10px}
-.cluebox h2{font-size:12px;letter-spacing:1.2px;color:var(--navy);margin:0 0 9px}
-.clue{font-size:12px;line-height:1.4;margin:0 0 9px;color:#425466;cursor:pointer}
-.clue:last-child{margin-bottom:0}
-.clue b{color:var(--red);margin-right:4px}
-.clue.selected{color:var(--navy);font-weight:750}
-.actions{display:flex;gap:9px;margin-top:16px}
-button{border:0;border-radius:11px;padding:13px 12px;font-size:13px;font-weight:750;cursor:pointer}
-.primary{background:var(--navy);color:white;flex:1}
-.secondary{background:#edf2f7;color:var(--navy)}
-.note{text-align:center;color:#8492a2;font-size:10px;margin-top:13px}
-@media(max-width:370px){.sheet{padding:16px 11px}.grid{gap:3px}.clues{gap:7px}.cluebox{padding:10px 8px}.clue{font-size:11px}}
-</style>
-</head>
-<body>
-<main class="sheet">
- <header class="top">
-  <div class="kicker">INTEGRITY DAY</div>
-  <h1>CROSSWORD</h1>
-  <div class="sub">INTEGRITY • ANTI-BRIBERY • TRUST</div>
-  <div class="rule"></div>
- </header>
- <p class="instructions">Isi huruf pada kotak berdasarkan petunjuk Across dan Down.</p>
- <section class="grid-wrap"><div class="grid" id="grid" aria-label="Crossword grid"></div></section>
- <section class="clues">
-  <div class="cluebox"><h2>ACROSS</h2>
-   <p class="clue" data-word="AMANAH"><b>1.</b> Apakah sikap yang perlu ada apabila seseorang diberikan tanggungjawab untuk melaksanakan sesuatu tugas?</p>
-   <p class="clue" data-word="HADIAH"><b>2.</b> Apakah bentuk pemberian daripada seseorang yang perlu dinilai dengan teliti bagi mengelakkan konflik kepentingan?</p>
-   <p class="clue" data-word="SPRM"><b>3.</b> Apakah nama agensi di Malaysia yang bertanggungjawab menjalankan siasatan berkaitan kesalahan rasuah?</p>
-   <p class="clue" data-word="TUNAI"><b>4.</b> Apakah bentuk pemberian yang tidak dibenarkan mengikut Polisi CTRM?</p>
-  </div>
-  <div class="cluebox"><h2>DOWN</h2>
-   <p class="clue" data-word="INTEGRITI"><b>5.</b> Nilai diri yang mencerminkan kejujuran, ketelusan dan berpegang teguh kepada prinsip moral.</p>
-   <p class="clue" data-word="RASUAH"><b>6.</b> Apakah nama perbuatan memberi atau menerima suapan untuk mendapatkan sesuatu kepentingan?</p>
-   <p class="clue" data-word="LAPOR"><b>7.</b> Apakah tindakan yang perlu dilakukan apabila mengetahui wujudnya salah laku atau perbuatan rasuah?</p>
-   <p class="clue" data-word="ASAR"><b>8.</b> Apakah singkatan bagi Anti Sogokan Anti Rasuah?</p>
-  </div>
- </section>
- <div class="actions">
-  <button class="secondary" id="clear">CLEAR</button>
-  <button class="primary" id="check">CHECK ANSWERS</button>
- </div>
- <p class="note">INTEGRITY STARTS WITH YOU</p>
+:root{--navy:#173b5e;--red:#d94b55;--line:#cbd7e2}
+*{box-sizing:border-box}body{margin:0;padding:16px 10px 28px;background:#eef2f6;color:#233447;font-family:Arial, sans-serif}
+.sheet{max-width:500px;margin:auto;background:#fff;border:1px solid #dce4eb;border-radius:22px;padding:19px 13px 21px;box-shadow:0 12px 32px #19334d12}
+header{text-align:center;margin-bottom:14px}.kicker{font-size:10px;font-weight:bold;letter-spacing:2.5px;color:var(--red)}
+h1{font-size:30px;letter-spacing:1px;color:var(--navy);margin:5px 0}.sub{font-size:10px;color:#718096;letter-spacing:1.2px;font-weight:bold}
+.rule{height:4px;width:52px;border-radius:5px;background:var(--red);margin:11px auto}
+.instructions{text-align:center;font-size:12px;color:#718096;margin:12px 0 15px}
+.grid-wrap{background:#f1f5f9;border:1px solid #dce6ef;border-radius:17px;padding:10px 7px;display:flex;justify-content:center}
+.grid{display:grid;grid-template-columns:repeat(11,minmax(0,1fr));gap:3px;width:min(100%,374px);aspect-ratio:11/9}
+.cell{position:relative;min-width:0;min-height:0;background:white;border:1px solid #cbd7e2;border-radius:4px}
+.cell input{width:100%;height:100%;border:0;background:transparent;text-align:center;text-transform:uppercase;font-size:clamp(12px,3.6vw,19px);font-weight:bold;color:var(--navy);padding:5px 0 0;outline:none}
+.cell:focus-within{border:2px solid var(--red);background:#fff8f8}.block{background:var(--navy);border-color:var(--navy)}
+.num{position:absolute;top:1px;left:3px;font-size:8px;font-weight:bold;color:#60758a;pointer-events:none}
+.clues{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:16px}
+.cluebox{background:#f7f9fc;border:1px solid #e1e8ef;border-radius:12px;padding:10px 9px}
+h2{font-size:11px;letter-spacing:1.2px;color:var(--navy);margin:0 0 8px}
+.clue{font-size:11px;line-height:1.4;margin:0 0 8px;color:#425466;cursor:pointer}.clue:last-child{margin-bottom:0}
+.clue b{color:var(--red);margin-right:3px}.clue.selected{font-weight:bold;color:var(--navy)}
+.actions{display:flex;gap:8px;margin-top:14px}button{border:0;border-radius:10px;padding:12px;font-size:12px;font-weight:bold;cursor:pointer}
+#clear{background:#edf2f7;color:var(--navy)}#check{background:var(--navy);color:#fff;flex:1}
+.note{text-align:center;color:#8794a3;font-size:9px;letter-spacing:1px;margin:12px 0 0}
+@media(max-width:360px){.sheet{padding:15px 9px}.grid{gap:2px}.cluebox{padding:8px 7px}.clue{font-size:10px}}
+</style></head>
+<body><main class="sheet">
+<header><div class="kicker">INTEGRITY DAY</div><h1>CROSSWORD</h1><div class="sub">INTEGRITY • ANTI-BRIBERY • TRUST</div><div class="rule"></div></header>
+<p class="instructions">Isi huruf berdasarkan petunjuk Across dan Down.</p>
+<div class="grid-wrap"><div class="grid" id="grid"></div></div>
+<section class="clues">
+<div class="cluebox"><h2>ACROSS</h2>
+<p class="clue" data-word="TUNAI"><b>2.</b> Apakah bentuk pemberian yang tidak dibenarkan mengikut Polisi CTRM?</p>
+<p class="clue" data-word="LAPOR"><b>4.</b> Apakah tindakan yang perlu dilakukan apabila mengetahui wujudnya salah laku atau perbuatan rasuah?</p>
+<p class="clue" data-word="RASUAH"><b>6.</b> Apakah nama perbuatan memberi atau menerima suapan untuk mendapatkan sesuatu kepentingan?</p>
+<p class="clue" data-word="ASAR"><b>7.</b> Apakah singkatan bagi Anti Sogokan Anti Rasuah?</p>
+<p class="clue" data-word="HADIAH"><b>8.</b> Apakah bentuk pemberian daripada seseorang yang perlu dinilai dengan teliti bagi mengelakkan konflik kepentingan?</p>
+</div>
+<div class="cluebox"><h2>DOWN</h2>
+<p class="clue" data-word="INTEGRITI"><b>1.</b> Nilai diri yang mencerminkan kejujuran, ketelusan dan berpegang teguh kepada prinsip moral.</p>
+<p class="clue" data-word="SPRM"><b>3.</b> Apakah nama agensi di Malaysia yang bertanggungjawab menjalankan siasatan berkaitan kesalahan rasuah?</p>
+<p class="clue" data-word="AMANAH"><b>5.</b> Apakah sikap yang perlu ada apabila seseorang diberikan tanggungjawab untuk melaksanakan sesuatu tugas?</p>
+</div></section>
+<div class="actions"><button id="clear">CLEAR</button><button id="check">CHECK ANSWERS</button></div>
+<p class="note">INTEGRITY STARTS WITH YOU</p>
 </main>
 <script>
 const entries=[
- {word:"INTEGRITI",r:0,c:3,d:"down",n:5},
- {word:"HADIAH",r:8,c:0,d:"across",n:2},
- {word:"RASUAH",r:3,c:5,d:"down",n:6},
- {word:"AMANAH",r:1,c:0,d:"across",n:1},
- {word:"TUNAI",r:5,c:1,d:"down",n:4},
- {word:"LAPOR",r:0,c:0,d:"down",n:7},
- {word:"ASAR",r:8,c:4,d:"down",n:8},
- {word:"SPRM",r:11,c:2,d:"across",n:3}
+ {word:"INTEGRITI",r:0,c:3,d:"down",n:1},
+ {word:"TUNAI",r:1,c:1,d:"across",n:2},
+ {word:"SPRM",r:1,c:10,d:"down",n:3},
+ {word:"LAPOR",r:3,c:6,d:"across",n:4},
+ {word:"AMANAH",r:3,c:7,d:"down",n:5},
+ {word:"RASUAH",r:5,c:3,d:"across",n:6},
+ {word:"ASAR",r:7,c:7,d:"across",n:7},
+ {word:"HADIAH",r:8,c:0,d:"across",n:8}
 ];
-const rows=12,cols=6,letters={},starts={};
-entries.forEach(e=>{
- for(let i=0;i<e.word.length;i++){
-  const r=e.r+(e.d==="down"?i:0),c=e.c+(e.d==="across"?i:0),k=r+","+c;
-  letters[k]=e.word[i];
-  if(i===0) starts[k]=e.n;
- }
-});
+const R=9,C=11,letters={},starts={};
+entries.forEach(e=>{for(let i=0;i<e.word.length;i++){let r=e.r+(e.d==="down"?i:0),c=e.c+(e.d==="across"?i:0),k=r+","+c;letters[k]=e.word[i];if(!i)starts[k]=e.n}});
 const grid=document.getElementById("grid"),inputs={};
-for(let r=0;r<rows;r++)for(let c=0;c<cols;c++){
- const k=r+","+c,cell=document.createElement("div");
+for(let r=0;r<R;r++)for(let c=0;c<C;c++){
+ let k=r+","+c,cell=document.createElement("div");
  if(!(k in letters)){cell.className="cell block";grid.appendChild(cell);continue}
  cell.className="cell";
- if(starts[k]){const num=document.createElement("span");num.className="num";num.textContent=starts[k];cell.appendChild(num)}
- const input=document.createElement("input");input.maxLength=1;input.autocomplete="off";input.autocapitalize="characters";input.setAttribute("aria-label","Row "+(r+1)+" column "+(c+1));
- input.dataset.key=k;cell.appendChild(input);grid.appendChild(cell);inputs[k]=input;
- input.addEventListener("input",()=>{input.value=input.value.replace(/[^a-z]/ig,"").toUpperCase();if(input.value)moveNext(r,c)});
- input.addEventListener("keydown",ev=>{if(ev.key==="Backspace"&&!input.value){const prev=nextCell(r,c,-1);if(prev)prev.focus()}});
+ if(starts[k]){let num=document.createElement("span");num.className="num";num.textContent=starts[k];cell.appendChild(num)}
+ let inp=document.createElement("input");inp.maxLength=1;inp.autocomplete="off";inp.autocapitalize="characters";inp.setAttribute("aria-label","Kotak "+(r+1)+","+(c+1));cell.appendChild(inp);grid.appendChild(cell);inputs[k]=inp;
+ inp.addEventListener("input",()=>{inp.value=inp.value.replace(/[^a-z]/ig,"").toUpperCase();if(inp.value){let next=nextInput(r,c,1);if(next)next.focus()}});
+ inp.addEventListener("keydown",ev=>{if(ev.key==="Backspace"&&!inp.value){let prev=nextInput(r,c,-1);if(prev)prev.focus()}});
 }
-function moveNext(r,c){let p=nextCell(r,c,1);if(p)p.focus()}
-function nextCell(r,c,dir){let coords=Object.keys(inputs).map(k=>k.split(",").map(Number));let idx=coords.findIndex(([rr,cc])=>rr===r&&cc===c);for(let j=idx+dir;j>=0&&j<coords.length;j+=dir){let [rr,cc]=coords[j];if(inputs[rr+","+cc])return inputs[rr+","+cc]}return null}
-function selectWord(word){
- document.querySelectorAll(".clue").forEach(x=>x.classList.toggle("selected",x.dataset.word===word));
- const e=entries.find(x=>x.word===word);if(!e)return;
- const first=inputs[e.r+","+e.c];if(first)first.focus();
-}
-document.querySelectorAll(".clue").forEach(x=>x.addEventListener("click",()=>selectWord(x.dataset.word)));
-document.getElementById("clear").onclick=()=>{Object.values(inputs).forEach(i=>i.value="");document.querySelectorAll(".clue").forEach(x=>x.classList.remove("selected"))};
-document.getElementById("check").onclick=()=>{
- let correct=0,total=0;
- entries.forEach(e=>{let ok=true;for(let i=0;i<e.word.length;i++){let r=e.r+(e.d==="down"?i:0),c=e.c+(e.d==="across"?i:0);total++;if((inputs[r+","+c]?.value||"").toUpperCase()!==e.word[i])ok=false;}if(ok)correct++});
- alert(correct===entries.length?"Tahniah! Semua jawapan betul.":correct+" daripada "+entries.length+" perkataan betul. Cuba lagi!");
-};
-</script>
-</body>
-</html>
+function nextInput(r,c,dir){let keys=Object.keys(inputs),i=keys.indexOf(r+","+c);for(i+=dir;i>=0&&i<keys.length;i+=dir)if(inputs[keys[i]])return inputs[keys[i]];return null}
+document.querySelectorAll(".clue").forEach(el=>el.addEventListener("click",()=>{document.querySelectorAll(".clue").forEach(x=>x.classList.remove("selected"));el.classList.add("selected");let e=entries.find(x=>x.word===el.dataset.word);inputs[e.r+","+e.c]?.focus()}));
+document.getElementById("clear").onclick=()=>{Object.values(inputs).forEach(x=>x.value="");document.querySelectorAll(".clue").forEach(x=>x.classList.remove("selected"))};
+document.getElementById("check").onclick=()=>{let correct=0;entries.forEach(e=>{let ok=true;for(let i=0;i<e.word.length;i++){let r=e.r+(e.d==="down"?i:0),c=e.c+(e.d==="across"?i:0);if((inputs[r+","+c].value||"")!==e.word[i])ok=false}if(ok)correct++});alert(correct===8?"Tahniah! Semua 8 jawapan betul.":correct+" daripada 8 perkataan betul. Sila semak semula.")};
+</script></body></html>
