@@ -67,7 +67,7 @@ for(let r=0;r<R;r++)for(let c=0;c<C;c++){
  cell.className="cell";
  if(starts[k]){let num=document.createElement("span");num.className="num";num.textContent=starts[k];cell.appendChild(num)}
  let inp=document.createElement("input");inp.maxLength=1;inp.autocomplete="off";inp.autocapitalize="characters";inp.setAttribute("aria-label","Kotak "+(r+1)+","+(c+1));cell.appendChild(inp);grid.appendChild(cell);inputs[k]=inp;
- inp.addEventListener("input",()=>{inp.value=inp.value.replace(/[^a-z]/ig,"").toUpperCase();if(inp.value){let next=nextInput(r,c,1);if(next)next.focus()}});
+ inp.addEventListener("input",()=>{inp.value=inp.value.replace(/[^a-z]/ig,"").toUpperCase()});
  inp.addEventListener("keydown",ev=>{if(ev.key==="Backspace"&&!inp.value){let prev=nextInput(r,c,-1);if(prev)prev.focus()}});
 }
 function nextInput(r,c,dir){let keys=Object.keys(inputs),i=keys.indexOf(r+","+c);for(i+=dir;i>=0&&i<keys.length;i+=dir)if(inputs[keys[i]])return inputs[keys[i]];return null}
